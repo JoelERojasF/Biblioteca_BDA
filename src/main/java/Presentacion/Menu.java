@@ -16,10 +16,10 @@ import javax.swing.JPanel;
 public class Menu extends javax.swing.JFrame {
 
      private JPanel panelCentral;
-     private panelRegistroAutor panelRegistroAutor = new panelRegistroAutor();
-     private final panelRegistroLibro panelRegistroLibro = new panelRegistroLibro();
-     private panelRegistroUsuario panelRegistroUsuario = new panelRegistroUsuario();
-     private panelRegistroPrestamo panelRegistroPrestamo = new panelRegistroPrestamo();
+     private panelAutores panelRegistroAutor = new panelAutores();
+     private final panelLibros panelRegistroLibro = new panelLibros();
+     private panelUsuarios panelRegistroUsuario = new panelUsuarios();
+     private panelPrestamos panelRegistroPrestamo = new panelPrestamos();
     
         
     /**
@@ -42,73 +42,58 @@ public class Menu extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         menuBar = new javax.swing.JMenuBar();
         fileMenu = new javax.swing.JMenu();
-        registrarLibroMenuItem = new javax.swing.JMenuItem();
-        registrarAutorMenuItem = new javax.swing.JMenuItem();
-        registrarUsuarioMenuItem = new javax.swing.JMenuItem();
-        registrarPrestamoMenuItem = new javax.swing.JMenuItem();
-        helpMenu = new javax.swing.JMenu();
-        salirMenuItem = new javax.swing.JMenuItem();
+        LibrosMenuItem = new javax.swing.JMenuItem();
+        AutoresMenuItem = new javax.swing.JMenuItem();
+        UsuariosMenuItem = new javax.swing.JMenuItem();
+        PrestamosMenuItem = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         jLabel1.setText("bienvenido");
         desktopPane.add(jLabel1);
         jLabel1.setBounds(170, 80, 80, 16);
 
         fileMenu.setMnemonic('f');
-        fileMenu.setText("Registrar");
+        fileMenu.setText("Registros");
 
-        registrarLibroMenuItem.setMnemonic('o');
-        registrarLibroMenuItem.setText("Registrar libro");
-        registrarLibroMenuItem.addActionListener(new java.awt.event.ActionListener() {
+        LibrosMenuItem.setMnemonic('o');
+        LibrosMenuItem.setText("Libros");
+        LibrosMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                registrarLibroMenuItemActionPerformed(evt);
+                LibrosMenuItemActionPerformed(evt);
             }
         });
-        fileMenu.add(registrarLibroMenuItem);
+        fileMenu.add(LibrosMenuItem);
 
-        registrarAutorMenuItem.setMnemonic('s');
-        registrarAutorMenuItem.setText("Registrar autor");
-        registrarAutorMenuItem.addActionListener(new java.awt.event.ActionListener() {
+        AutoresMenuItem.setMnemonic('s');
+        AutoresMenuItem.setText("Autores");
+        AutoresMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                registrarAutorMenuItemActionPerformed(evt);
+                AutoresMenuItemActionPerformed(evt);
             }
         });
-        fileMenu.add(registrarAutorMenuItem);
+        fileMenu.add(AutoresMenuItem);
 
-        registrarUsuarioMenuItem.setMnemonic('a');
-        registrarUsuarioMenuItem.setText("Registrar usuario");
-        registrarUsuarioMenuItem.addActionListener(new java.awt.event.ActionListener() {
+        UsuariosMenuItem.setMnemonic('a');
+        UsuariosMenuItem.setText("Usuarios");
+        UsuariosMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                registrarUsuarioMenuItemActionPerformed(evt);
+                UsuariosMenuItemActionPerformed(evt);
             }
         });
-        fileMenu.add(registrarUsuarioMenuItem);
+        fileMenu.add(UsuariosMenuItem);
 
-        registrarPrestamoMenuItem.setMnemonic('x');
-        registrarPrestamoMenuItem.setText("Registrar prestamo");
-        registrarPrestamoMenuItem.addActionListener(new java.awt.event.ActionListener() {
+        PrestamosMenuItem.setMnemonic('x');
+        PrestamosMenuItem.setText("Prestamos");
+        PrestamosMenuItem.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                registrarPrestamoMenuItemActionPerformed(evt);
+                PrestamosMenuItemActionPerformed(evt);
             }
         });
-        fileMenu.add(registrarPrestamoMenuItem);
+        fileMenu.add(PrestamosMenuItem);
 
         menuBar.add(fileMenu);
-
-        helpMenu.setMnemonic('h');
-        helpMenu.setText("Salir");
-
-        salirMenuItem.setMnemonic('a');
-        salirMenuItem.setText("Salir");
-        salirMenuItem.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                salirMenuItemActionPerformed(evt);
-            }
-        });
-        helpMenu.add(salirMenuItem);
-
-        menuBar.add(helpMenu);
 
         setJMenuBar(menuBar);
 
@@ -116,39 +101,36 @@ public class Menu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(desktopPane, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
+            .addComponent(desktopPane, javax.swing.GroupLayout.DEFAULT_SIZE, 600, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(desktopPane, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
+            .addComponent(desktopPane, javax.swing.GroupLayout.DEFAULT_SIZE, 277, Short.MAX_VALUE)
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void registrarPrestamoMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarPrestamoMenuItemActionPerformed
+    private void PrestamosMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PrestamosMenuItemActionPerformed
         cambiarPanel(panelRegistroPrestamo);
-    }//GEN-LAST:event_registrarPrestamoMenuItemActionPerformed
+    }//GEN-LAST:event_PrestamosMenuItemActionPerformed
 
-    private void registrarLibroMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarLibroMenuItemActionPerformed
+    private void LibrosMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LibrosMenuItemActionPerformed
         // TODO add your handling code here:
         System.out.println("cambiar a panel de registro de libros");
         cambiarPanel(panelRegistroLibro);
-    }//GEN-LAST:event_registrarLibroMenuItemActionPerformed
+    }//GEN-LAST:event_LibrosMenuItemActionPerformed
 
-    private void registrarAutorMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarAutorMenuItemActionPerformed
+    private void AutoresMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AutoresMenuItemActionPerformed
         // TODO add your handling code here:
         cambiarPanel(panelRegistroAutor);
-    }//GEN-LAST:event_registrarAutorMenuItemActionPerformed
+    }//GEN-LAST:event_AutoresMenuItemActionPerformed
 
-    private void registrarUsuarioMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrarUsuarioMenuItemActionPerformed
+    private void UsuariosMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsuariosMenuItemActionPerformed
         // TODO add your handling code here:
         cambiarPanel(panelRegistroUsuario);
-    }//GEN-LAST:event_registrarUsuarioMenuItemActionPerformed
-
-    private void salirMenuItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salirMenuItemActionPerformed
-        System.exit(0);
-    }//GEN-LAST:event_salirMenuItemActionPerformed
+    }//GEN-LAST:event_UsuariosMenuItemActionPerformed
 
     /**
      * @param args the command line arguments
@@ -194,16 +176,14 @@ public class Menu extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem AutoresMenuItem;
+    private javax.swing.JMenuItem LibrosMenuItem;
+    private javax.swing.JMenuItem PrestamosMenuItem;
+    private javax.swing.JMenuItem UsuariosMenuItem;
     private javax.swing.JDesktopPane desktopPane;
     private javax.swing.JMenu fileMenu;
-    private javax.swing.JMenu helpMenu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JMenuBar menuBar;
-    private javax.swing.JMenuItem registrarAutorMenuItem;
-    private javax.swing.JMenuItem registrarLibroMenuItem;
-    private javax.swing.JMenuItem registrarPrestamoMenuItem;
-    private javax.swing.JMenuItem registrarUsuarioMenuItem;
-    private javax.swing.JMenuItem salirMenuItem;
     // End of variables declaration//GEN-END:variables
 
 }
